@@ -21,7 +21,7 @@ Falmer hives hold Falmer blades, Forsworn camps hold Forsworn gear, orc strongho
 ---------------------------------------------------------------------
 IMAGES
 ---------------------------------------------------------------------
-art/banner.png (1920x480, en-tête), art/key.png (1920x1080, image principale) et art/series.png (1920x1080, la série : à mettre en deuxième image).
+art/banner.png (1920x480, en-tête), art/key.png (1920x1080, image principale) et art/series.png (1920x1080, la famille de mods : à mettre en deuxième image).
 Conseillé : 3 captures en jeu (coffre de corbière, coffre de chef nécromancien, coffre de fort).
 
 
@@ -113,11 +113,12 @@ Skyrim fills a chest the first time its area loads, then keeps it until the area
 
 [b]Log:[/b] [font=Courier New]Documents/My Games/Skyrim Special Edition/SKSE/BannerLoot.log[/font]. Found a glass sword in a Falmer chest? The [b][Summary][/b] lines name the chest and the list that brought it. Post them in a comment and it will be fixed.
 
-[size=5][color=#e6b65c][b]The Loot Series[/b][/color][/size]
+[size=5][color=#e6b65c][b]The family[/b][/color][/size]
 
-BannerLoot is part of a small series of loot mods. Each one stands alone; together, the world makes sense.
+BannerLoot is part of a small family of mods for a world that makes sense. Each one stands alone; together, Skyrim makes sense.
 
 [list]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/196605]Every Crumb Counts[/url] — food is scarce: hunt, cook or buy.
 [*][url=https://www.nexusmods.com/skyrimspecialedition/mods/200034]Every Coin Counts[/url] — gold that makes sense: beasts carry no purse, gold follows rank.
 [*][url=https://www.nexusmods.com/skyrimspecialedition/mods/199926]TombLoot[/url] — ancient tombs, ancient loot.
 [*][b]BannerLoot[/b] — every banner keeps its own.
@@ -167,7 +168,7 @@ FORMULAIRE NEXUS — ÉTAPE 2 « Media »
 ---------------------------------------------------------------------
 Header image ........ art/banner.png
 Primary image ....... art/key.png
-Image 2 ............. art/series.png (the series: published mods and the ones to come)
+Image 2 ............. art/series.png (the family: published mods and the ones to come)
 Titre de l'image principale : BannerLoot — Every banner keeps its own.
 
 
