@@ -125,6 +125,8 @@ BannerLoot is part of a small family of mods for a world that makes sense. Each 
 [*]More to come.
 [/list]
 
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/series.png[/img][/center]
+
 [line]
 
 [size=4][color=#e6b65c][b]Requirements[/b][/color][/size]
