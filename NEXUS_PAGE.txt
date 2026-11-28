@@ -29,6 +29,8 @@ Conseillé : 3 captures en jeu (coffre de corbière, coffre de chef nécromancie
 DESCRIPTION (champ principal, BBCode)
 ---------------------------------------------------------------------
 
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/banner.png[/img][/center]
+
 [center][size=6][color=#e6b65c][b]BannerLoot[/b][/color][/size]
 [size=4][i][color=#bfe3ea]Every banner keeps its own.[/color][/i][/size][/center]
 
