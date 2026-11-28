@@ -1,0 +1,12 @@
+why|WHY?
+what-it-does|WHAT IT DOES
+what-it-never-touches|WHAT IT NEVER TOUCHES
+default-rates|DEFAULT RATES
+why-you-can-trust-it|WHY YOU CAN TRUST IT
+configuration|CONFIGURATION
+plays-well-with|PLAYS WELL WITH
+installing-updating-or-removing-mid-game|INSTALLING, UPDATING OR REMOVING MID-GAME
+known-limitations|KNOWN LIMITATIONS
+faq|FAQ
+the-family|THE FAMILY
+requirements|REQUIREMENTS

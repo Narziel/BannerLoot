@@ -32,11 +32,11 @@ DESCRIPTION (champ principal, BBCode)
 [center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/banner.png[/img][/center]
 
 [center][size=6][color=#e6b65c][b]BannerLoot[/b][/color][/size]
-[size=4][i][color=#bfe3ea]Every banner keeps its own.[/color][/i][/size][/center]
+[size=4][i][color=#f3dccb]Every banner keeps its own.[/color][/i][/size][/center]
 
-[line]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/bannerloot/divider.png[/img][/center]
 
-[center][i][color=#9fb8bd]Deep under Blackreach, the last Falmer falls. Beside its nest, a chest of bone and chitin.
+[center][i][color=#c8b4a8]Deep under Blackreach, the last Falmer falls. Beside its nest, a chest of bone and chitin.
 You pry it open…[/color][/i]
 
 [size=4][b]…and inside lies a glass sword. And a Daedric helmet.[/b][/size][/center]
@@ -45,9 +45,11 @@ You pry it open…[/color][/i]
 
 [b]BannerLoot[/b] gives the chests of Skyrim's factions their own gear. The Falmer hoard Falmer blades and chitin, the Forsworn keep their hide and bone, the orcs their stronghold steel, the Legion and the Stormcloaks their armories. Bethesda gave each faction its own chest, but filled every one of them from the same lists as a bandit's.
 
-[line]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/bannerloot/features.png[/img][/center]
 
-[size=5][color=#e6b65c][b]What changes[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/bannerloot/divider.png[/img][/center]
+
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/bannerloot/h-what-changes.png[/img][/center]
 
 [list]
 [*][color=#e6a84a][b]Falmer hives[/b][/color], and the Falmer chests of Dwemer ruins: Falmer weapons, Falmer and hardened Falmer armor, Falmer arrows, Falmer staves in the bosses' enchanted loot.
@@ -60,17 +62,13 @@ You pry it open…[/color][/i]
 [*][color=#e6a84a][b]Vampire lairs[/b][/color] (an option, off by default): Dawnguard's vampire armor and vampire robes.
 [/list]
 
-[color=#e6a84a][b]Raiders keep their spoils.[/b][/color] The Falmer and the Forsworn prey on travellers: [color=#e6a84a][b]one item in three[/b][/color] in their chests is still the traveller's gear they took.
+[quote][color=#e6a84a][b]Raiders keep their spoils.[/b][/color] The Falmer and the Forsworn prey on travellers: [color=#e6a84a][b]one item in three[/b][/color] in their chests is still the traveller's gear they took.[/quote]
 
-[line]
-
-[size=5][color=#e6b65c][b]Never before its time[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/bannerloot/h-never-before-its-time.png[/img][/center]
 
 A material never comes before its level: [color=#e6a84a][b]steel and imperial gear from level 2[/b][/color], [color=#e6a84a][b]Falmer and Dwarven gear from level 12[/b][/color], [color=#e6a84a][b]orcish from level 19[/b][/color]. Before that, a chest gives its usual loot. The levels are the same as [b]Every Loot Counts[/b], so the two mods never disagree. When both are installed, they talk to each other: Every Loot Counts shares how it ranks every piece, and BannerLoot tells it which faction chests to leave alone. (Every Loot Counts is coming soon.)
 
-[line]
-
-[size=5][color=#e6b65c][b]What it never touches[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/bannerloot/h-what-it-never-touches.png[/img][/center]
 
 [list]
 [*]Bandit camps: they are raiders, their loot comes from everyone. The orcs' chests share the bandits' lists, so they are changed in orc chests only, and bandit chests stay as they are.
@@ -80,9 +78,7 @@ A material never comes before its level: [color=#e6a84a][b]steel and imperial ge
 [*]Thalmor: they have no chest of their own. Maybe one day.
 [/list]
 
-[line]
-
-[size=5][color=#e6b65c][b]Plays well with[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/bannerloot/h-plays-well-with.png[/img][/center]
 
 [list]
 [*][b][url=https://www.nexusmods.com/skyrimspecialedition/mods/199926]TombLoot[/url][/b] — tested. TombLoot gives the tombs their era, BannerLoot gives the living factions theirs. A Dwemer ruin taken by the Falmer gets Dwarven chests and Falmer chests.
@@ -96,9 +92,7 @@ A material never comes before its level: [color=#e6a84a][b]steel and imperial ge
 [*][color=#e6a84a][b]DynamicContainerLoot, Bashed Patch, Synthesis[/b][/color] — BannerLoot reads the final lists at launch, whatever patched them.
 [/list]
 
-[line]
-
-[size=5][color=#e6b65c][b]Installing or removing mid-game[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/bannerloot/h-installing-or-removing-mid-game.png[/img][/center]
 
 Skyrim fills a chest the first time its area loads, then keeps it until the area resets.
 
@@ -107,15 +101,13 @@ Skyrim fills a chest the first time its area loads, then keeps it until the area
 [*][color=#e6a84a][b]Removed:[/b][/color] nothing is stored in your save. Chests already filled keep their items; the places give vanilla loot again when they reset.
 [/list]
 
-[line]
-
-[size=5][color=#e6b65c][b]For the curious[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/bannerloot/h-for-the-curious.png[/img][/center]
 
 [b]Config:[/b] [font=Courier New]Data/SKSE/Plugins/BannerLoot/BannerLoot.json[/font], fully commented. Turn a faction off, turn the vampires on, change the share of victims' loot, add the chests of your own mods. It is read again at every game load.
 
 [b]Log:[/b] [font=Courier New]Documents/My Games/Skyrim Special Edition/SKSE/BannerLoot.log[/font]. Found a glass sword in a Falmer chest? The [b][Summary][/b] lines name the chest and the list that brought it. Post them in a comment and it will be fixed.
 
-[size=5][color=#e6b65c][b]The family[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/bannerloot/h-the-family.png[/img][/center]
 
 BannerLoot is part of a small family of mods for a world that makes sense. Each one stands alone; together, Skyrim makes sense.
 
@@ -129,9 +121,7 @@ BannerLoot is part of a small family of mods for a world that makes sense. Each 
 
 [center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/series.png[/img][/center]
 
-[line]
-
-[size=4][color=#e6b65c][b]Requirements[/b][/color][/size]
+[center][img]https://raw.githubusercontent.com/Narziel/BannerLoot/main/art/page/bannerloot/h-requirements.png[/img][/center]
 
 [list]
 [*][url=https://www.nexusmods.com/skyrimspecialedition/mods/30379]SKSE64[/url]
@@ -150,7 +140,7 @@ BannerLoot is part of a small family of mods for a world that makes sense. Each 
 
 BannerLoot is free software under the GNU General Public License v3 or later. The source code is on [url=https://github.com/Narziel/BannerLoot]GitHub[/url] [À VÉRIFIER : dépôt créé] (one tag per version). It links CommonLibSSE-NG and several MIT/BSD libraries; their notices are in [font=Courier New]THIRD_PARTY_LICENSES.txt[/font].
 
-[center][i][color=#9fb8bd]Under every banner, its own steel.[/color][/i][/center]
+[center][i][color=#c8b4a8]Under every banner, its own steel.[/color][/i][/center]
 
 
 ---------------------------------------------------------------------
