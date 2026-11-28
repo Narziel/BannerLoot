@@ -1,0 +1,513 @@
+// BannerLoot — faction loot in the places of the living factions.
+// Forms are written "Plugin.esp|0xLOCALID" (local ID, without the load order index).
+// A form whose plugin is not loaded is skipped.
+//
+// Families: falmer, forsworn, orc, imperial (the Legion), sons (the Stormcloaks), and vampire (an option,
+// off by default). Each can be turned off with "enabled": false, or run dry with "apply": false.
+// Design notes: docs/CONCEPTION.md in the source (French).
+{
+	// false: dry run, nothing is written. true: the replacements are applied.
+	"apply": true,
+	// A family's own "apply" overrides this one.
+
+	// Loot overhauls that win over BannerLoot: a list or chest that one of these plugins edits is left as
+	// they made it (with Open World Loot: the orc chests, and the Forsworn chests' own entries).
+	"yield_to": [ "Open World Loot.esp", "MLU.esp" ],
+
+	// Tier gate shared with Every Loot Counts (design sheet § 9.2): a piece never comes before the player level
+	// of its tier. Faction lists are replaced by copies whose entries are raised to that level; Bethesda's lists
+	// stay as they are (NPCs carry them). Below the first level of the faction's list, the original list gives
+	// its loot. Same values as Every Loot Counts' "progression" ("vanilla_levels", "ranks"): keep them equal.
+	"tiers": {
+		"gate": true,
+		"levels": [ 1, 2, 12, 19, 27, 32, 46, 46 ],  // P1 to P8
+		"ranks": {
+			"1": [ "WeapMaterialIron", "WeapMaterialWood", "ArmorMaterialIron", "ArmorMaterialIronBanded", "ArmorMaterialHide",
+			       "ArmorMaterialStudded", "WAF_WeapMaterialForsworn", "ArmorMaterialForsworn", "ArmorMaterialMS02Forsworn" ],
+			"2": [ "WeapMaterialSteel", "WeapMaterialImperial", "WeapMaterialDraugr", "WeapMaterialDraugrHoned", "WAF_ArmorMaterialDraugr",
+			       "ArmorMaterialSteel", "ArmorMaterialLeather", "ArmorMaterialImperialLight", "ArmorMaterialImperialStudded",
+			       "ArmorMaterialImperialHeavy", "ArmorMaterialStormcloak", "ArmorMaterialBearStormcloak", "DLC1ArmorMaterialHunter",
+			       "DLC1ArmorMaterialVampire", "DLC2ArmorMaterialMoragTong", "WAF_WeapMaterialRedguard", "ArmorMaterialPenitus",
+			       "USLEEPArmorMaterialBlackguard", "USKPArmorMaterialLinwe" ],
+			"3": [ "WeapMaterialDwarven", "WeapMaterialElven", "WeapMaterialSilver", "WeapMaterialFalmer", "WeapMaterialFalmerHoned",
+			       "ArmorMaterialDwarven", "ArmorMaterialElven", "DLC2ArmorMaterialChitinLight", "DLC2ArmorMaterialChitinHeavy",
+			       "ArmorMaterialFalmer", "DLC1ArmorMaterialFalmerHardened", "DLC2ArmorMaterialBonemoldLight", "DLC2ArmorMaterialBonemoldHeavy",
+			       "DLC1ArmorMaterialDawnguard", "ArmorMaterialBlades" ],
+			"4": [ "WeapMaterialOrcish", "DLC2WeaponMaterialNordic", "ArmorMaterialOrcish", "ArmorMaterialScaled", "ArmorMaterialSteelPlate",
+			       "ArmorMaterialElvenGilded", "DLC2ArmorMaterialNordicLight", "DLC2ArmorMaterialNordicHeavy", "PI_WeapMaterialLunar",
+			       "PI_WeaponMaterialAshen", "PI_WeaponMaterialSmotheredAshen", "PI_ArmorMaterialAshen", "PI_ArmorMaterialSmotheredAshen",
+			       "ccBGSSSE025_WeapMaterialAmber", "ccBGSSSE025_ArmorMaterialAmber", "ccBGSSSE025_WeapMaterialDark", "ccBGSSSE025_ArmorMaterialDark" ],
+			"5": [ "WeapMaterialGlass", "ArmorMaterialGlass", "WeaponMaterialBrimstone", "ArmorMaterialBrimstone", "WeaponMaterialWyrmstone",
+			       "ArmorMaterialWyrmstone" ],
+			"6": [ "WeapMaterialEbony", "ArmorMaterialEbony", "DLC2WeaponMaterialStalhrim", "DLC2ArmorMaterialStalhrimLight",
+			       "DLC2ArmorMaterialStalhrimHeavy", "WAF_TreatAsMaterialEbony", "ccBGSSSE025_WeapMaterialMadness",
+			       "ccBGSSSE025_ArmorMaterialMadness", "ccBGSSSE025_WeapMaterialGolden", "ccBGSSSE025_ArmorMaterialGolden" ],
+			"7": [ "WeapMaterialDaedric", "ArmorMaterialDaedric", "DLC1LD_CraftingMaterialAetherium" ],
+			"8": [ "DLC1WeapMaterialDragonbone", "ArmorMaterialDragonplate", "ArmorMaterialDragonscale", "WAF_TreatAsMaterialDragon" ]
+		}
+	},
+
+	// Report in the log: "summary" (a few lines per family), "full" (plus every entry of the family's
+	// lists and chests) or "off".
+	"survey": "summary",
+
+	// Lists made at launch, named "@name" in the replacements. A piece whose plugin is missing is
+	// skipped; "only_if" keeps it only if one of the plugins is loaded, "unless" drops it if one of
+	// them is. A list left empty is replaced by its "fallback". Level 1 by default.
+	"created_lists": {
+		// Falmer armor: Skyrim's pieces have no material keyword and no leveled list of their own.
+		"falmer_cuirass": { "items": [
+			"Skyrim.esm|0x0B83CB",                                 // ArmorFalmerCuirass
+			{ "form": "Dawnguard.esm|0x015CB6", "level": 18 }      // DLC1LItemFalmerCuriassHeavy75
+		] },
+		"falmer_boots": { "items": [
+			"Skyrim.esm|0x0B83CD",                                 // ArmorFalmerBoots
+			{ "form": "Dawnguard.esm|0x015CB7", "level": 18 }      // DLC1LItemFalmerBootsHeavy25
+		] },
+		"falmer_gauntlets": { "items": [
+			"Skyrim.esm|0x0B83CF",                                 // ArmorFalmerGauntlets
+			{ "form": "Dawnguard.esm|0x015CB8", "level": 18 }      // DLC1LItemFalmerGauntletsHeavy25
+		] },
+		"falmer_helmet": { "items": [
+			"Skyrim.esm|0x04C3CB",                                 // ArmorFAlmerHelmet
+			{ "form": "Dawnguard.esm|0x00E8E1", "level": 18 }      // DLC1LItemFalmerHelmetHeavy100
+		] },
+		"falmer_shield": { "items": [ "Skyrim.esm|0x05C06C" ] },  // ArmorFalmerShield
+		"falmer_bow": { "items": [
+			"Skyrim.esm|0x038340",                                 // FalmerBow
+			{ "form": "Skyrim.esm|0x083167", "level": 18 }         // FalmerBowSupple
+		] },
+		// Enchanted weapon of the falmer chests: the falmer staves of Dawnguard (design sheet § 9.6).
+		"falmer_staff": { "items": [
+			"Dawnguard.esm|0x011D64",                              // DLC1LitemStaffFalmer00
+			"Dawnguard.esm|0x011D65",                              // DLC1LItemStaffFalmer25
+			"Dawnguard.esm|0x011D66"                               // DLC1LItemStaffFalmer50
+		], "fallback": "Skyrim.esm|0x04B58C" },                    // LItemEnchWeaponAny without Dawnguard
+		// Special loot of the falmer chests (Skyrim's LItemSpecialLoot10 / 100 are shared with other chests):
+		// the best of the faction, with the same chance of nothing. Replaced in the falmer chests only.
+		"falmer_special10": { "chance_none": 90, "items": [
+			"Skyrim.esm|0x051951",                                 // LItemFalmerWeapon
+			{ "form": "Skyrim.esm|0x083167", "level": 18 },        // FalmerBowSupple
+			"Skyrim.esm|0x0B83CB",                                 // ArmorFalmerCuirass
+			{ "form": "Dawnguard.esm|0x015CB6", "level": 18 },     // DLC1LItemFalmerCuriassHeavy75
+			"Skyrim.esm|0x04C3CB",                                 // ArmorFAlmerHelmet
+			"Skyrim.esm|0x05C06C",                                 // ArmorFalmerShield
+			"Dawnguard.esm|0x011D65",                              // DLC1LItemStaffFalmer25
+			"Dawnguard.esm|0x011D66"                               // DLC1LItemStaffFalmer50
+		] },
+		"falmer_special100": { "extends": "falmer_special10", "chance_none": 0, "items": [] },
+		// Special loot of the forsworn chests: a forsworn weapon or a piece of a briarheart's or chief's gear.
+		"forsworn_special10": { "chance_none": 90, "items": [
+			"Skyrim.esm|0x043BD5",                                 // LItemForswornWeapon1H
+			"Skyrim.esm|0x043BD6",                                 // LItemForswornWeaponBow
+			"Skyrim.esm|0x0442FF",                                 // LItemForswornBossCuirass
+			"Skyrim.esm|0x0442FE",                                 // LItemForswornBossBoots
+			"Skyrim.esm|0x0647AE",                                 // LItemForswornBossGauntlets
+			"Skyrim.esm|0x044308"                                  // LItemForswornBossHelmet
+		] },
+		"forsworn_special100": { "extends": "forsworn_special10", "chance_none": 0, "items": [] },
+		"forsworn_ench_weapons": { "faction": "forsworn", "pieces": "weapons", "enchanted_from": [ "*" ], "fallback": "Skyrim.esm|0x04B58C" },  // every list: Madmen, Forsworn Fashion
+		"forsworn_ench_armor": { "faction": "forsworn", "pieces": "armor", "enchanted_from": [ "*" ] },  // every list (the game's enchanted lists hold no forsworn piece)
+
+		// Orcs: the bandit wrappers of their chests are replaced in these chests only, by these lists with
+		// the same chance of nothing. Bethesda's stronghold lists, gated: steel at 2, orcish at 19 (design
+		// sheet § 9.2). Their weapons start with steel, so iron weapons stand in at level 1 ("highest": iron
+		// at level 1 only, the stronghold lists from level 2).
+		"orc_weapon15": { "chance_none": 85, "pick": "highest", "items": [
+			"Skyrim.esm|0x012EB7", "Skyrim.esm|0x013790", "Skyrim.esm|0x013982", "Skyrim.esm|0x01397E",  // Iron Sword, WarAxe, Mace, Dagger
+			"Skyrim.esm|0x01359D", "Skyrim.esm|0x013980", "Skyrim.esm|0x013981",                         // Iron Greatsword, Battleaxe, Warhammer
+			"Skyrim.esm|0x03B562", "Skyrim.esm|0x0763EF",                                                // LongBow, stronghold Arrows
+			{ "form": "Skyrim.esm|0x08CA3D", "level": 2 }, { "form": "Skyrim.esm|0x08CA42", "level": 2 },  // stronghold Sword, Waraxe
+			{ "form": "Skyrim.esm|0x08CA3C", "level": 2 }, { "form": "Skyrim.esm|0x08CA41", "level": 2 },  // Mace, Dagger
+			{ "form": "Skyrim.esm|0x08CA40", "level": 2 }, { "form": "Skyrim.esm|0x08CA3F", "level": 2 },  // Greatsword, Battleaxe
+			{ "form": "Skyrim.esm|0x08CA43", "level": 2 }, { "form": "Skyrim.esm|0x08CA3E", "level": 2 },  // Warhammer, Bow
+			{ "form": "Skyrim.esm|0x0763EF", "level": 2 }                                                  // Arrows
+		] },
+		"orc_ench_weapons": { "faction": "orc", "pieces": "weapons", "enchanted_from": [ "Skyrim.esm|0x04B58C" ] },                         // LItemEnchWeaponAny
+		"orc_ench_armor": { "faction": "orc", "pieces": "armor", "enchanted_from": [ "Skyrim.esm|0x0B555F", "Skyrim.esm|0x0B5560" ] },   // LItemEnchArmorHeavyAll, …LightAll
+		"orc_ench_weapons15": { "chance_none": 85, "items": [ "@orc_ench_weapons" ] },
+		"orc_ench_armor15": { "chance_none": 85, "items": [ "@orc_ench_armor" ] },
+		// Special loot of the orc chests (the chief's chest has no plain wrapper): a piece of stronghold gear.
+		"orc_special10": { "chance_none": 90, "items": [
+			"Skyrim.esm|0x08CA45", "Skyrim.esm|0x08CA47", "Skyrim.esm|0x08CA48",                         // stronghold Cuirass, Helmet, Shield
+			"Skyrim.esm|0x08CA42", "Skyrim.esm|0x08CA3F", "Skyrim.esm|0x08CA43", "Skyrim.esm|0x08CA40",  // Waraxe, Battleaxe, Warhammer, Greatsword
+			"Skyrim.esm|0x08CA3E"                                                                        // Bow
+		] },
+		"orc_special100": { "extends": "orc_special10", "chance_none": 0, "items": [] },
+		"orc_armor25": { "chance_none": 75, "items": [
+			"Skyrim.esm|0x08CA45", "Skyrim.esm|0x08CA44", "Skyrim.esm|0x08CA46", "Skyrim.esm|0x08CA47", "Skyrim.esm|0x08CA48"  // Cuirass, Boots, Gauntlets, Helmet, Shield
+		] },
+
+		// Civil war: the armory of a fort held by a legion (design sheet § 9.5). Steel and imperial are P2
+		// (level 2); below, the chest keeps its original list (iron).
+		// Legion: imperial sword and bow, steel for the rest of the armory.
+		"imperial_weapon15": { "chance_none": 85, "items": [
+			"Skyrim.esm|0x0135B8", "Skyrim.esm|0x0135B8", "Skyrim.esm|0x013841",                         // Imperial sword (x2), ImperialBow
+			"Skyrim.esm|0x013983", "Skyrim.esm|0x013988", "Skyrim.esm|0x013986",                         // Steel WarAxe, Mace, Dagger
+			"Skyrim.esm|0x013987", "Skyrim.esm|0x013984", "Skyrim.esm|0x01398A"                          // Steel Greatsword, Battleaxe, Warhammer
+		] },
+		"imperial_weapon100": { "extends": "imperial_weapon15", "chance_none": 0, "items": [] },
+		"imperial_armor25": { "chance_none": 75, "items": [
+			"Skyrim.esm|0x08A38D", "Skyrim.esm|0x08A38B", "Skyrim.esm|0x08A38C", "Skyrim.esm|0x08A38E",  // LItemSoldierImperial Cuirass, Boots, Gauntlets, Helmet
+			"Skyrim.esm|0x0135BA", "Skyrim.esm|0x013AB2"                                                 // ArmorImperialShield, ArmorImperialLightShield
+		] },
+		"imperial_armor100": { "extends": "imperial_armor25", "chance_none": 0, "items": [] },
+		// The commander's chest: Bethesda's LootCWImperialsChestBossBase (shared with the Emperor's chest at
+		// Katariah, hence a copy), its plain weapons and armor taken from the legion's armory.
+		"imperial_bossbase": { "items": [
+			"Skyrim.esm|0x0715DB", "Skyrim.esm|0x0715AC", "Skyrim.esm|0x0715EE",                         // LootCWImperials Jewelry100, Ingots100, Scrolls100
+			"@imperial_ench_weapons", "@imperial_ench_armor",                                            // instead of EnchWeapons100, EnchArmor100
+			"@imperial_weapon100", "@imperial_weapon100", "@imperial_weapon100",
+			"@imperial_armor100", "@imperial_armor100"
+		] },
+		// Filtered enchanted lists (design sheet § 9.6): the faction's pieces of the game's enchanted lists,
+		// mods' additions included, each at the first level it comes at (raised to its tier when lower).
+		"imperial_ench_weapons": { "faction": "imperial", "pieces": "weapons", "enchanted_from": [ "Skyrim.esm|0x04B58C" ], "fallback": "Skyrim.esm|0x04B58C" },
+		"imperial_ench_armor": { "faction": "imperial", "pieces": "armor", "enchanted_from": [ "Skyrim.esm|0x0B555F", "Skyrim.esm|0x0B5560" ] },
+		"imperial_ench_weapons15": { "chance_none": 85, "items": [ "@imperial_ench_weapons" ] },
+		"imperial_ench_armor15": { "chance_none": 85, "items": [ "@imperial_ench_armor" ] },
+		// Special loot of the commanders' chests: an officer's piece or a legion weapon.
+		"imperial_special100": { "chance_none": 0, "items": [
+			"Skyrim.esm|0x017063", "Skyrim.esm|0x01706A", "Skyrim.esm|0x017064", "Skyrim.esm|0x017068",  // LItemSoldierImperial Cuirass, Helmet, Boots, Gauntlets "Best"
+			"Skyrim.esm|0x0135BA", "Skyrim.esm|0x0135B8", "Skyrim.esm|0x013841"                          // ArmorImperialShield, Imperial sword, ImperialBow
+		] },
+
+		// Stormcloaks: their soldiers' lists of Bethesda give iron and steel weapons (no stormcloak weapon
+		// exists) but hide, leather and scaled armor: the uniform is listed piece by piece.
+		"sons_weapon15": { "chance_none": 85, "items": [
+			"Skyrim.esm|0x046051", "Skyrim.esm|0x046052", "Skyrim.esm|0x046053",                         // LItemSoldierSons Sword, Waraxe, Mace
+			"Skyrim.esm|0x01715B", "Skyrim.esm|0x01715A", "Skyrim.esm|0x017159",                         // Greatsword, Battleaxe, Warhammer
+			"Skyrim.esm|0x03B562"                                                                        // LongBow
+		] },
+		"sons_weapon100": { "extends": "sons_weapon15", "chance_none": 0, "items": [] },
+		"sons_armor25": { "chance_none": 75, "items": [
+			"Skyrim.esm|0x0A6D7B", "Skyrim.esm|0x0AD5A0",                                                // ArmorStormcloakCuirass, …CuirassSleeves
+			"Skyrim.esm|0x0A6D7F", "Skyrim.esm|0x0A6D7D", "Skyrim.esm|0x0A6D79",                         // ArmorStormcloak Boots, Gauntlets, HelmetFull
+			"Skyrim.esm|0x045FE9"                                                                        // LItemSoldierSonsShield
+		] },
+		"sons_armor100": { "extends": "sons_armor25", "chance_none": 0, "items": [] },
+		"sons_bossbase": { "items": [
+			"Skyrim.esm|0x0715C5", "Skyrim.esm|0x0715AA", "Skyrim.esm|0x071606", "Skyrim.esm|0x071523",  // LootCWSons Jewelry100, Ingots100, Scrolls100, MAG_…Potions100
+			"Skyrim.esm|0x071555", "Skyrim.esm|0x071640",                                                // EnchWeapons100, EnchArmor100
+			"@sons_weapon100", "@sons_weapon100",
+			"@sons_armor100", "@sons_armor100"
+		] },
+		// Special loot of the commanders' chests: an officer's bear-pelt piece or a heavy weapon.
+		"sons_special100": { "chance_none": 0, "items": [
+			"Skyrim.esm|0x08697E", "Skyrim.esm|0x086985", "Skyrim.esm|0x086981", "Skyrim.esm|0x086983",  // ArmorStormcloakBear Cuirass, Helmet, Boots, Gauntlets
+			"Skyrim.esm|0x01715B", "Skyrim.esm|0x01715A", "Skyrim.esm|0x017159"                          // LItemSoldierSons Greatsword, Battleaxe, Warhammer
+		] },
+
+		// Vampires (option, off by default: design sheet § 9.3): Bethesda gives them no material of their
+		// own, so their style is Dawnguard's vampire armor (P2) and vampire robes. Weapons: their own lists
+		// (one-handed, iron to elven with the level), as the victims' gear they are.
+		"vampire_weapon10": { "chance_none": 90, "items": [
+			"Skyrim.esm|0x02DF97", "Skyrim.esm|0x02DF98", "Skyrim.esm|0x02E1EE",                         // LItemVampire Sword, WarAxe, Dagger
+			"Skyrim.esm|0x02DF99", "Skyrim.esm|0x02DF99", "Skyrim.esm|0x02DF99", "Skyrim.esm|0x02DF99",  // LItemVampireWeapon1H, for the mace and the two-handed weapons
+			"Skyrim.esm|0x02DF9E", "Skyrim.esm|0x02DF9F"                                                 // LItemVampireWeaponBow, …Arrows
+		] },
+		"vampire_weapon100": { "extends": "vampire_weapon10", "chance_none": 0, "items": [] },
+		"vampire_armor10": { "chance_none": 90, "items": [
+			"Dawnguard.esm|0x0142C7", "Dawnguard.esm|0x0191F2", "Dawnguard.esm|0x0191F3",                // DLC1ArmorVampireArmor Gray, GrayLight, Red
+			"Dawnguard.esm|0x00B5DE",                                                                    // DLC1ArmorVampireBoots
+			"Skyrim.esm|0x106D0E"                                                                        // LItemVampireRobes (robes, enchanted from level 8)
+		] },
+		"vampire_ench_armor15": { "chance_none": 85, "items": [ "Skyrim.esm|0x106D0D" ] },             // LItemEnchVampireRobes
+		// The master's chest: LootVampireChestBossBase with the vampire lists in place of the generic ones.
+		"vampire_bossbase": { "items": [
+			"Skyrim.esm|0x101072", "Skyrim.esm|0x101073", "Skyrim.esm|0x070F84", "Skyrim.esm|0x070F96",  // LItemEnchJewelryAll, …15, LootVampire Gems100, Jewelry100
+			"Skyrim.esm|0x071024", "Skyrim.esm|0x071024", "Skyrim.esm|0x071076", "Skyrim.esm|0x070EC4",  // Scrolls100 (x2), SoulGems100, MAG_…Potions100
+			"Skyrim.esm|0x070EFB", "Skyrim.esm|0x070EFB",                                                // EnchWeapons100 (x2)
+			"Skyrim.esm|0x106D0D",                                                                       // LItemEnchVampireRobes, instead of EnchArmor100
+			"@vampire_weapon100"
+		] },
+		"vampire_special100": { "chance_none": 0, "items": [
+			"Dawnguard.esm|0x0142C7", "Dawnguard.esm|0x0191F2", "Dawnguard.esm|0x0191F3", "Dawnguard.esm|0x00B5DE",
+			"Skyrim.esm|0x106D0D", "Skyrim.esm|0x02E1E7"                                                 // LItemEnchVampireRobes, LItemVampireBossWeapon1H
+		] },
+
+		// Warlocks (necromancers, conjurers, mages): Bethesda's chests already hold tomes, robes and soul gems;
+		// only the special loot was a generic weapon or armor. Here it is a fine mage's piece instead.
+		"warlock_special10": { "chance_none": 90, "items": [
+			"Skyrim.esm|0x035320", "Skyrim.esm|0x035320",            // LItemStaffsAll (x2: staves, better with the level)
+			"Skyrim.esm|0x10F9B7", "Skyrim.esm|0x10F9B7",            // LItemEnchRobes (x2)
+			"Skyrim.esm|0x105251",                                   // LItemEnchNecromancerRobes
+			"Skyrim.esm|0x10FCEF",                                   // LItemSpellTomesSpecial (the boss chests' tome)
+			"Skyrim.esm|0x101072"                                    // LItemEnchJewelryAll
+		] },
+		"warlock_special100": { "extends": "warlock_special10", "chance_none": 0, "items": [] },
+		// The chief's armor: Bethesda's LootWarlockArmor15 gives iron and steel pieces; robes and boots of the
+		// trade instead, with the same chance of nothing (the robe lists are enchanted from level 8).
+		"warlock_armor15": { "chance_none": 85, "items": [
+			"Skyrim.esm|0x105EF9", "Skyrim.esm|0x105EF9",            // LItemWarlockRobes (x2)
+			"Skyrim.esm|0x105252", "Skyrim.esm|0x105252",            // LItemNecromancerRobes (x2)
+			"Skyrim.esm|0x0C5D12", "Skyrim.esm|0x0C36E8"             // ClothesWarlockBoots, ClothesNecromancerBoots
+		] },
+		// The chief's magic item: Bethesda's LootWarlockEnchWeapons100 / EnchArmor100 draw from the game's enchanted
+		// weapons and armor (an enchanted iron mace, hide boots); a staff or an enchanted robe instead.
+		"warlock_magic25": { "chance_none": 75, "items": [
+			"Skyrim.esm|0x035320", "Skyrim.esm|0x035320",            // LItemStaffsAll (x2)
+			"Skyrim.esm|0x10F9B7",                                   // LItemEnchRobes
+			"Skyrim.esm|0x105251"                                    // LItemEnchNecromancerRobes
+		] },
+		"warlock_magic100": { "extends": "warlock_magic25", "chance_none": 0, "items": [] },
+		// The chief's chest: Bethesda's LootWarlockChestBossBase with the magic item in place of its enchanted lists.
+		"warlock_bossbase": { "items": [
+			"Skyrim.esm|0x03509D", "Skyrim.esm|0x03509E", "Skyrim.esm|0x03509F", "Skyrim.esm|0x0350A0",  // LootWarlock SoulGems100, Scrolls100, Jewelry100, Gems100
+			"@warlock_magic100", "@warlock_magic100",                                                  // instead of EnchWeapons100, EnchArmor100
+			"Skyrim.esm|0x0350A1", "Skyrim.esm|0x09E2B5", "Skyrim.esm|0x101072"                          // LootWarlockChestPotions100, LItemSpellTomes00MixedSkills, LItemEnchJewelryAll
+		] },
+
+		// Hagravens: they rule the forsworn camps but they are witches. The special loot of the boss chest is half a
+		// forsworn chief's piece, half a staff.
+		"hagraven_special100": { "chance_none": 0, "items": [
+			"@forsworn_special100",                                  // forsworn weapon or briarheart / chief's piece
+			"Skyrim.esm|0x035320"                                    // LItemStaffsAll
+		] },
+		// Their enchanted gear: Bethesda's LootHagravenEnch* draw from every enchanted weapon and armor of the game.
+		// Half the forsworn enchanted pieces (Madmen, Forsworn Fashion), half a staff or an enchanted robe; without
+		// forsworn enchanted pieces (vanilla), the staff or the robe alone.
+		"hagraven_forsworn_ench_weapons": { "faction": "forsworn", "pieces": "weapons", "enchanted_from": [ "*" ], "fallback": "Skyrim.esm|0x035320" },  // else LItemStaffsAll
+		"hagraven_forsworn_ench_armor": { "faction": "forsworn", "pieces": "armor", "enchanted_from": [ "*" ], "fallback": "Skyrim.esm|0x10F9B7" },     // else LItemEnchRobes
+		"hagraven_ench_weapons15": { "chance_none": 85, "items": [ "@hagraven_forsworn_ench_weapons", "Skyrim.esm|0x035320" ] },
+		"hagraven_ench_weapons100": { "extends": "hagraven_ench_weapons15", "chance_none": 0, "items": [] },
+		"hagraven_ench_armor15": { "chance_none": 85, "items": [ "@hagraven_forsworn_ench_armor", "Skyrim.esm|0x10F9B7" ] },
+		"hagraven_ench_armor100": { "extends": "hagraven_ench_armor15", "chance_none": 0, "items": [] },
+		// The boss chest: Bethesda's LootHagravenChestBossBase with these lists in place of the enchanted ones.
+		"hagraven_bossbase": { "items": [
+			"Skyrim.esm|0x071077", "Skyrim.esm|0x071079",
+			"@hagraven_ench_armor100", "@hagraven_ench_weapons100",                                    // instead of LootHagravenEnchArmor100, EnchWeapons100
+			"Skyrim.esm|0x071138", "Skyrim.esm|0x07113B", "Skyrim.esm|0x071276", "Skyrim.esm|0x07127D",
+			"Skyrim.esm|0x071276", "Skyrim.esm|0x07127D",
+			"@hagraven_ench_weapons100",                                                                // instead of LootHagravenEnchWeapons100
+			"Skyrim.esm|0x101072"                                                                        // LItemEnchJewelryAll
+		] }
+	},
+
+	"families": {
+		// Falmers: their wrappers serve only the falmer chests (118 placed, most in Dwemer ruins). By lists.
+		// One replaced entry in three keeps the original list: the victims' loot.
+		// Falmer pieces are tier P3 (level 12); falmer armor has no material keyword, hence "faction_tier".
+		"falmer": {
+			"victims": 33,
+			"faction_tier": 3,
+			"lists": [
+				"Skyrim.esm|0x01EBE7",  // LootFalmerWeapon25
+				"Skyrim.esm|0x01EBC5",  // LootFalmerArmor15
+				"Skyrim.esm|0x01EBC6",  // LootFalmerArrows15
+				"Skyrim.esm|0x01ED0E",  // LootFalmerEnchWeapons25
+				"Skyrim.esm|0x01ECDE",  // LootFalmerWeapon100 (boss)
+				"Skyrim.esm|0x01ED22"   // LootFalmerEnchWeapons100 (boss)
+			],
+			"containers": [
+				"Skyrim.esm|0x020659",  // TreasFalmerChest
+				"Skyrim.esm|0x02065B",  // TreasFalmerChestBoss
+				"Skyrim.esm|0x0B1176"   // TreasFalmerChestBossDwarven
+			],
+			"faction_keywords": [ "WeapMaterialFalmer", "WeapMaterialFalmerHoned", "ArmorMaterialFalmer", "DLC1ArmorMaterialFalmerHardened" ],
+			"faction_items": [
+				"Skyrim.esm|0x0B83CB", "Skyrim.esm|0x0B83CD", "Skyrim.esm|0x0B83CF", "Skyrim.esm|0x04C3CB", "Skyrim.esm|0x05C06C",  // falmer armor
+				"Dawnguard.esm|0x0023E9", "Dawnguard.esm|0x0023EF", "Dawnguard.esm|0x0023ED"                                    // heavy falmer armor
+			],
+			"replace": [
+				{ "to": "Skyrim.esm|0x051951", "from": [  // LItemFalmerWeapon
+					"Skyrim.esm|0x016578", "Skyrim.esm|0x016579", "Skyrim.esm|0x016577", "Skyrim.esm|0x017178",  // Sword, WarAxe, Mace, Dagger
+					"Skyrim.esm|0x01657A", "Skyrim.esm|0x01657C", "Skyrim.esm|0x0165B8"                          // GreatSword, BattleAxe, Warhammer
+				] },
+				{ "to": "@falmer_bow", "from": [ "Skyrim.esm|0x017024" ] },          // LItemWeaponBow
+				{ "to": "Skyrim.esm|0x1092B3", "from": [ "Skyrim.esm|0x068839" ] },  // LItemArrowsAll -> LItemFalmerArrows
+				{ "to": "@falmer_cuirass", "from": [ "Skyrim.esm|0x016739" ] },
+				{ "to": "@falmer_boots", "from": [ "Skyrim.esm|0x01673C" ] },
+				{ "to": "@falmer_gauntlets", "from": [ "Skyrim.esm|0x016742" ] },
+				{ "to": "@falmer_helmet", "from": [ "Skyrim.esm|0x016743" ] },
+				{ "to": "@falmer_shield", "from": [ "Skyrim.esm|0x0165E6" ] },
+				{ "to": "@falmer_staff", "from": [ "Skyrim.esm|0x04B58C" ] },         // LItemEnchWeaponAny
+				// Special loot: in the falmer chests only (the engine swaps a chest's own entries), no victims' share.
+				{ "to": "@falmer_special10", "from": [ "Skyrim.esm|0x10B2C0" ], "victims": false },   // LItemSpecialLoot10
+				{ "to": "@falmer_special100", "from": [ "Skyrim.esm|0x1031D0" ], "victims": false }   // LItemSpecialLoot100
+			]
+		},
+
+		// Forsworn: their wrappers serve only the forsworn chests (61 + 16 placed). By lists.
+		// One replaced entry in three keeps the original list: the victims' loot.
+		// Bethesda's LItemForswornSword / Mace / WarAxe / BossMace hold iron to ebony, not forsworn weapons:
+		// only LItemForswornWeapon1H (forsworn axe and sword) and LItemForswornWeaponBow are forsworn.
+		// Forsworn weapons carry WeapMaterialSteel (tier P2, level 2); forsworn armor is P1.
+		"forsworn": {
+			"victims": 33,
+			"faction_tier": 1,
+			"lists": [
+				"Skyrim.esm|0x06003C",  // LootForswornWeapon15
+				"Skyrim.esm|0x060036",  // LootForswornArmor15
+				"Skyrim.esm|0x06A3CD",  // LootForswornArrows15
+				"Skyrim.esm|0x06A3D2",  // LootForswornEnchItem25
+				"Skyrim.esm|0x06A3D0",  // LootForswornEnchWeapons100
+				"Skyrim.esm|0x06A3D1",  // LootForswornEnchArmor100
+				"Skyrim.esm|0x06A3CB",  // LootForswornWeapon100
+				"Skyrim.esm|0x06A3C3"   // LootForswornArmor100
+			],
+			"containers": [
+				"Skyrim.esm|0x020654",  // TreasForswornChest (OREO_ with Madmen)
+				"Skyrim.esm|0x020658"   // TreasForswornChestBoss
+			],
+			"faction_keywords": [ "ArmorMaterialForsworn" ],
+			// Forsworn weapons carry WeapMaterialSteel: listed by hand.
+			"faction_items": [ "Skyrim.esm|0x0CC829", "Skyrim.esm|0x0CEE9B", "Skyrim.esm|0x0CADE9" ],  // ForswornAxe, ForswornBow, ForswornSword
+			"faction_plugins": [ "Madmen.esp", "Madmen - Simonrim.esp", "RMB SPID - Forsworn Fashion.esp" ],
+			"replace": [
+				{ "to": "Skyrim.esm|0x043BD5", "from": [  // every melee weapon -> LItemForswornWeapon1H (forsworn axe and sword)
+					"Skyrim.esm|0x016578", "Skyrim.esm|0x016579", "Skyrim.esm|0x016577", "Skyrim.esm|0x017178",  // Sword, WarAxe, Mace, Dagger
+					"Skyrim.esm|0x01657A", "Skyrim.esm|0x01657C", "Skyrim.esm|0x0165B8"                          // GreatSword, BattleAxe, Warhammer
+				] },
+				{ "to": "Skyrim.esm|0x043BD6", "from": [ "Skyrim.esm|0x017024" ] },                         // Bow -> LItemForswornWeaponBow
+				{ "to": "Skyrim.esm|0x10FABD", "from": [ "Skyrim.esm|0x068839" ] },                         // Arrows -> LItemForswornArrows
+				{ "to": "Skyrim.esm|0x043BCE", "from": [ "Skyrim.esm|0x016739" ] },                         // Cuirass
+				{ "to": "Skyrim.esm|0x043BD4", "from": [ "Skyrim.esm|0x01673C" ] },                         // Boots
+				{ "to": "Skyrim.esm|0x0647AF", "from": [ "Skyrim.esm|0x016742" ] },                         // Gauntlets
+				{ "to": "Skyrim.esm|0x0647B1", "from": [ "Skyrim.esm|0x016743" ] },                         // Helmet
+				// Enchanted: the forsworn pieces of the game's enchanted lists (mostly from Madmen).
+				{ "to": "@forsworn_ench_weapons", "from": [ "Skyrim.esm|0x04B58C" ] },                     // LItemEnchWeaponAny
+				{ "to": "@forsworn_ench_armor", "from": [ "Skyrim.esm|0x0B555F", "Skyrim.esm|0x0B5560" ] }, // LItemEnchArmorHeavyAll, …LightAll
+				// Special loot: in the forsworn chests only, no victims' share. The shield stays generic (no forsworn shield).
+				{ "to": "@forsworn_special10", "from": [ "Skyrim.esm|0x10B2C0" ], "victims": false },   // LItemSpecialLoot10
+				{ "to": "@forsworn_special100", "from": [ "Skyrim.esm|0x1031D0" ], "victims": false }   // LItemSpecialLoot100
+			]
+		},
+
+		// Orcs: TreasOrcChest takes the bandits' wrappers, shared with 600 bandit chests. Replaced in the
+		// orc chests only.
+		"orc": {
+			"auto_chests": false,
+			"containers": [
+				"Skyrim.esm|0x0774C8",  // TreasOrcChest
+				"Skyrim.esm|0x0774C9"   // TreasOrcChestBoss
+			],
+			"faction_keywords": [ "WeapMaterialOrcish", "ArmorMaterialOrcish" ],
+			"replace": [
+				{ "to": "@orc_weapon15", "from": [ "Skyrim.esm|0x068838" ] },  // LootBanditWeapon15
+				{ "to": "@orc_armor25", "from": [ "Skyrim.esm|0x06883A" ] },   // LootBanditArmor25
+				{ "to": "@orc_special10", "from": [ "Skyrim.esm|0x10B2C0" ], "victims": false },   // LItemSpecialLoot10
+				{ "to": "@orc_special100", "from": [ "Skyrim.esm|0x1031D0" ], "victims": false },  // LItemSpecialLoot100
+				// The chief's enchanted gear: orcish pieces of the game's enchanted lists.
+				{ "to": "@orc_ench_weapons15", "from": [ "Skyrim.esm|0x0B5566" ] },  // LootBanditEnchWeapons15
+				{ "to": "@orc_ench_armor15", "from": [ "Skyrim.esm|0x0B5564" ] }     // LootBanditEnchArmor15
+			]
+		},
+
+		// Civil war: replaced in the legions' chests only (the Katariah and Raven Rock chests share the
+		// imperial wrappers and stay intact).
+		"imperial": {
+			"auto_chests": false,
+			"containers": [
+				"Skyrim.esm|0x08A3B4",  // TreasCWImperialChest
+				"Skyrim.esm|0x08B1F0",  // TreasCWImperialChestBossLarge
+				"Skyrim.esm|0x08B1E8"   // TreasCWImperialChestBossSmall
+			],
+			"faction_keywords": [ "WeapMaterialImperial", "ArmorMaterialImperialHeavy", "ArmorMaterialImperialLight", "ArmorMaterialImperialStudded" ],
+			"replace": [
+				{ "to": "@imperial_weapon15", "from": [ "Skyrim.esm|0x071520" ] },  // LootCWImperialsWeapon15
+				{ "to": "@imperial_armor25", "from": [ "Skyrim.esm|0x07151F" ] },   // LootCWImperialsArmor25
+				{ "to": "@imperial_bossbase", "from": [ "Skyrim.esm|0x071623" ], "victims": false },  // LootCWImperialsChestBossBase
+				{ "to": "@imperial_special100", "from": [ "Skyrim.esm|0x1031D0" ], "victims": false }, // LItemSpecialLoot100
+				{ "to": "@imperial_ench_weapons15", "from": [ "Skyrim.esm|0x0714B6" ] },  // LootCWImperialsEnchWeapons15
+				{ "to": "@imperial_ench_armor15", "from": [ "Skyrim.esm|0x0714B3" ] }     // LootCWImperialsEnchArmor15
+			],
+			// Kept as they are in the commander's chest copy (Every Loot Counts handles them).
+			"ungated": [
+				"Skyrim.esm|0x0715DB", "Skyrim.esm|0x0715AC", "Skyrim.esm|0x0715EE",  // LootCWImperials Jewelry100, Ingots100, Scrolls100
+				"Skyrim.esm|0x0B555F", "Skyrim.esm|0x0B5560"                          // LItemEnchArmorHeavyAll, …LightAll (no imperial enchanted armor in any list)
+			]
+		},
+		"sons": {
+			"auto_chests": false,
+			"containers": [
+				"Skyrim.esm|0x08A3B6",  // TreasCWSonsChest
+				"Skyrim.esm|0x08B1F1",  // TreasCWSonsChestBossLarge
+				"Skyrim.esm|0x08B1E9"   // TreasCWSonsChestBossSmall
+			],
+			"faction_keywords": [ "ArmorMaterialStormcloak", "ArmorMaterialBearStormcloak" ],
+			"replace": [
+				{ "to": "@sons_weapon15", "from": [ "Skyrim.esm|0x071529" ] },  // LootCWSonsWeapon15
+				{ "to": "@sons_armor25", "from": [ "Skyrim.esm|0x071521" ] },   // LootCWSonsArmor25
+				{ "to": "@sons_bossbase", "from": [ "Skyrim.esm|0x071646" ], "victims": false },  // LootCWSonsChestBossBase
+				{ "to": "@sons_special100", "from": [ "Skyrim.esm|0x1031D0" ], "victims": false } // LItemSpecialLoot100
+			],
+			// No enchanted stormcloak piece exists: the enchanted lists stay the game's (spoils of war).
+			// Kept as they are in the commander's chest copy (Every Loot Counts handles them).
+			"ungated": [
+				"Skyrim.esm|0x0715C5", "Skyrim.esm|0x0715AA", "Skyrim.esm|0x071606", "Skyrim.esm|0x071523",  // LootCWSons Jewelry100, Ingots100, Scrolls100, MAG_…Potions100
+				"Skyrim.esm|0x071555", "Skyrim.esm|0x071640"                                                 // EnchWeapons100, EnchArmor100
+			]
+		},
+
+		// Vampires: an option, "enabled": false by default (their style is a choice: Dawnguard armor and
+		// robes). Their wrappers also serve the Soul Cairn chests: replaced in the lair chests only.
+		"vampire": {
+			"enabled": false,  // an option: set to true to give the vampire lairs their own loot
+			"auto_chests": false,
+			"containers": [
+				"Skyrim.esm|0x020662",  // TreasVampireChest
+				"Skyrim.esm|0x020664"   // TreasVampireChestBoss
+			],
+			"faction_keywords": [ "DLC1ArmorMaterialVampire" ],
+			"replace": [
+				{ "to": "@vampire_weapon10", "from": [ "Skyrim.esm|0x071036" ] },      // LootVampireWeapon10
+				{ "to": "@vampire_armor10", "from": [ "Skyrim.esm|0x070EB3" ] },       // LootVampireArmor10
+				{ "to": "@vampire_ench_armor15", "from": [ "Skyrim.esm|0x070EDE" ] },  // LootVampireEnchArmor15
+				{ "to": "@vampire_bossbase", "from": [ "Skyrim.esm|0x07103B" ], "victims": false },  // LootVampireChestBossBase
+				{ "to": "@vampire_special100", "from": [ "Skyrim.esm|0x1031D0" ], "victims": false } // LItemSpecialLoot100
+			],
+			// Kept as they are in the master's chest copy (Every Loot Counts handles them).
+			"ungated": [
+				"Skyrim.esm|0x101072", "Skyrim.esm|0x101073", "Skyrim.esm|0x070F84", "Skyrim.esm|0x070F96",
+				"Skyrim.esm|0x071024", "Skyrim.esm|0x071076", "Skyrim.esm|0x070EC4", "Skyrim.esm|0x070EFB"
+			]
+		},
+
+		// Warlocks: the special loot of their chests (TreasWarlockChest, ...Boss), shared with every other chest
+		// (no victims' share), and the chief's armor, where one piece in three stays the victims' iron or steel.
+		"warlock": {
+			"auto_chests": false,
+			"containers": [
+				"Skyrim.esm|0x05418E",  // TreasWarlockChest
+				"Skyrim.esm|0x02065D"   // TreasWarlockChestBoss
+			],
+			"replace": [
+				{ "to": "@warlock_special10", "from": [ "Skyrim.esm|0x10B2C0" ], "victims": false },   // LItemSpecialLoot10
+				{ "to": "@warlock_special100", "from": [ "Skyrim.esm|0x1031D0" ], "victims": false },  // LItemSpecialLoot100
+				{ "to": "@warlock_armor15", "from": [ "Skyrim.esm|0x03505E" ] },  // LootWarlockArmor15 (chief's chest)
+				{ "to": "@warlock_magic25", "from": [ "Skyrim.esm|0x03509B" ], "victims": false },  // LootWarlockChestBossMagicItem25
+				{ "to": "@warlock_bossbase", "from": [ "Skyrim.esm|0x03515E" ], "victims": false }  // LootWarlockChestBossBase
+			],
+			// Kept as they are in the chief's chest copy (Every Loot Counts handles them).
+			"ungated": [
+				"Skyrim.esm|0x03509D", "Skyrim.esm|0x03509E", "Skyrim.esm|0x03509F", "Skyrim.esm|0x0350A0",
+				"Skyrim.esm|0x0350A1", "Skyrim.esm|0x09E2B5", "Skyrim.esm|0x101072"
+			]
+		},
+
+		// Hagravens: their boss chest stands in most forsworn camps (Serpent's Bluff, Lost Valley...). Its special
+		// loot and their enchanted gear, in their two chests only (no victims' share: these lists are enchanted gear).
+		"hagraven": {
+			"auto_chests": false,
+			"faction_tier": 1,
+			"containers": [
+				"Skyrim.esm|0x020665",  // TreasHagravenChest
+				"Skyrim.esm|0x020667"   // TreasHagravenChestBoss
+			],
+			"faction_keywords": [ "ArmorMaterialForsworn" ],
+			"faction_items": [ "Skyrim.esm|0x0CC829", "Skyrim.esm|0x0CEE9B", "Skyrim.esm|0x0CADE9" ],  // ForswornAxe, ForswornBow, ForswornSword
+			"replace": [
+				{ "to": "@hagraven_special100", "from": [ "Skyrim.esm|0x1031D0" ], "victims": false },  // LItemSpecialLoot100
+				{ "to": "@hagraven_ench_weapons15", "from": [ "Skyrim.esm|0x071137" ], "victims": false },  // LootHagravenEnchWeapons15
+				{ "to": "@hagraven_ench_armor15", "from": [ "Skyrim.esm|0x071135" ], "victims": false },    // LootHagravenEnchArmor15
+				{ "to": "@hagraven_bossbase", "from": [ "Skyrim.esm|0x07144B" ], "victims": false }         // LootHagravenChestBossBase
+			],
+			// Kept as they are in the boss chest copy (Every Loot Counts handles them).
+			"ungated": [
+				"Skyrim.esm|0x071077", "Skyrim.esm|0x071079", "Skyrim.esm|0x071138", "Skyrim.esm|0x07113B",
+				"Skyrim.esm|0x071276", "Skyrim.esm|0x07127D", "Skyrim.esm|0x101072"
+			]
+		}
+	}
+}

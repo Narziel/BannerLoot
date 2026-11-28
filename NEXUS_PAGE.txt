@@ -1,0 +1,230 @@
+=====================================================================
+BANNERLOOT — page Nexus (BBCode, à coller tel quel)
+Rédigée le 2026-11-27 pour la version 1.0.0, sur le modèle de TombLoot.
+Tout est prêt à coller, champ par champ, dans l'ordre du formulaire Nexus.
+Lignes [À DÉCIDER] / [À VÉRIFIER] : à régler avant de publier.
+=====================================================================
+
+
+---------------------------------------------------------------------
+NOM DU MOD
+---------------------------------------------------------------------
+BannerLoot
+
+
+---------------------------------------------------------------------
+RÉSUMÉ (champ "Brief overview", une phrase)
+---------------------------------------------------------------------
+Falmer hives hold Falmer blades, Forsworn camps hold Forsworn gear, orc strongholds hold orcish steel, necromancers hoard staves and robes, and the legions' forts hold their own armories. No ESP, and no patch can undo it.
+
+
+---------------------------------------------------------------------
+IMAGES
+---------------------------------------------------------------------
+art/banner.png (1920x480, en-tête), art/key.png (1920x1080, image principale) et art/series.png (1920x1080, la série : à mettre en deuxième image).
+Conseillé : 3 captures en jeu (coffre de corbière, coffre de chef nécromancien, coffre de fort).
+
+
+---------------------------------------------------------------------
+DESCRIPTION (champ principal, BBCode)
+---------------------------------------------------------------------
+
+[center][size=6][color=#e6b65c][b]BannerLoot[/b][/color][/size]
+[size=4][i][color=#bfe3ea]Every banner keeps its own.[/color][/i][/size][/center]
+
+[line]
+
+[center][i][color=#9fb8bd]Deep under Blackreach, the last Falmer falls. Beside its nest, a chest of bone and chitin.
+You pry it open…[/color][/i]
+
+[size=4][b]…and inside lies a glass sword. And a Daedric helmet.[/b][/size][/center]
+
+[center][size=5][color=#e6b65c][b]Not any more.[/b][/color][/size][/center]
+
+[b]BannerLoot[/b] gives the chests of Skyrim's factions their own gear. The Falmer hoard Falmer blades and chitin, the Forsworn keep their hide and bone, the orcs their stronghold steel, the Legion and the Stormcloaks their armories. Bethesda gave each faction its own chest, but filled every one of them from the same lists as a bandit's.
+
+[line]
+
+[size=5][color=#e6b65c][b]What changes[/b][/color][/size]
+
+[list]
+[*][b]Falmer hives[/b], and the Falmer chests of Dwemer ruins: Falmer weapons, Falmer and hardened Falmer armor, Falmer arrows, Falmer staves in the bosses' enchanted loot.
+[*][b]Forsworn camps[/b]: Forsworn axes, swords, bows and armor; a briarheart's or a chief's gear as the boss's special loot; enchanted Forsworn pieces from Madmen and Forsworn Fashion when you use them.
+[*][b]Orc strongholds[/b]: steel, then orcish weapons and armor; the chief's chest gives stronghold gear and enchanted orcish pieces.
+[*][b]Legion forts and camps[/b]: imperial swords and bows, the Legion's uniforms, officers' armor for the commander, enchanted imperial weapons.
+[*][b]Stormcloak forts and camps[/b]: their soldiers' weapons, the Stormcloak uniform, bear-pelt officer's armor for the commander.
+[*][b]Necromancer and warlock lairs[/b]: a staff, an enchanted robe, a spell tome or enchanted jewelry instead of a random sword; robes and boots instead of the chief's iron and steel.
+[*][b]Hagraven chests[/b], at the heart of most Forsworn camps: the witch who rules the camp keeps half Forsworn gear, half staves and enchanted robes.
+[*][b]Vampire lairs[/b] (an option, off by default): Dawnguard's vampire armor and vampire robes.
+[/list]
+
+[b]Raiders keep their spoils.[/b] The Falmer and the Forsworn prey on travellers: one item in three in their chests is still the traveller's gear they took.
+
+[line]
+
+[size=5][color=#e6b65c][b]Never before its time[/b][/color][/size]
+
+A material never comes before its level: steel and imperial gear from level 2, Falmer and Dwarven gear from level 12, orcish from level 19. Before that, a chest gives its usual loot. The levels are the same as [b]Every Loot Counts[/b], so the two mods never disagree. When both are installed, they talk to each other: Every Loot Counts shares how it ranks every piece, and BannerLoot tells it which faction chests to leave alone. (Every Loot Counts is coming soon.)
+
+[line]
+
+[size=5][color=#e6b65c][b]What it never touches[/b][/color][/size]
+
+[list]
+[*]Bandit camps: they are raiders, their loot comes from everyone. The orcs' chests share the bandits' lists, so they are changed in orc chests only, and bandit chests stay as they are.
+[*]NPC outfits and the gear NPCs carry: Bethesda's faction lists are never edited.
+[*]Merchants, the Emperor's chest, quest items, uniques, owned objects, and gear placed by hand.
+[*]Gold, gems, ingots, potions, scrolls and jewelry.
+[*]Thalmor: they have no chest of their own. Maybe one day.
+[/list]
+
+[line]
+
+[size=5][color=#e6b65c][b]Plays well with[/b][/color][/size]
+
+[list]
+[*][b][url=https://www.nexusmods.com/skyrimspecialedition/mods/199926]TombLoot[/url][/b] — tested. TombLoot gives the tombs their era, BannerLoot gives the living factions theirs. A Dwemer ruin taken by the Falmer gets Dwarven chests and Falmer chests.
+[*][b]Every Loot Counts[/b] (coming soon) — made to go with it (same levels, and the two exchange messages).
+[*][b][url=https://www.nexusmods.com/skyrimspecialedition/mods/200034]Every Coin Counts[/url][/b] — the gold side of the same world: beasts carry no purse, gold follows rank.
+[*][b]Madmen[/b] — tested. Its Forsworn chests and enchanted Forsworn gear are used.
+[*][b]RMB SPID - Forsworn Fashion[/b] — tested. Its enchanted Forsworn armor is used.
+[*][b]AVExpansion[/b] and mods that add pieces to the faction lists — their pieces show up in the chests too.
+[*][b]Lawbringer, Wyrmstooth, orc stronghold and dungeon mods[/b] — covered when they reuse the vanilla faction chests.
+[*][b]Open World Loot[/b] and [b]Morrowloot Ultimate[/b] — tested with Open World Loot. They made their own choices for some chests (Forsworn, orc, warlock and Falmer chests in Open World Loot's case): BannerLoot leaves every list and chest they edit to them, and changes only the rest.
+[*][b]DynamicContainerLoot, Bashed Patch, Synthesis[/b] — BannerLoot reads the final lists at launch, whatever patched them.
+[/list]
+
+[line]
+
+[size=5][color=#e6b65c][b]Installing or removing mid-game[/b][/color][/size]
+
+Skyrim fills a chest the first time its area loads, then keeps it until the area resets.
+
+[list]
+[*][b]Installed mid-game:[/b] the places you have not visited yet are changed at once; the others when they reset.
+[*][b]Removed:[/b] nothing is stored in your save. Chests already filled keep their items; the places give vanilla loot again when they reset.
+[/list]
+
+[line]
+
+[size=5][color=#e6b65c][b]For the curious[/b][/color][/size]
+
+[b]Config:[/b] [font=Courier New]Data/SKSE/Plugins/BannerLoot/BannerLoot.json[/font], fully commented. Turn a faction off, turn the vampires on, change the share of victims' loot, add the chests of your own mods. It is read again at every game load.
+
+[b]Log:[/b] [font=Courier New]Documents/My Games/Skyrim Special Edition/SKSE/BannerLoot.log[/font]. Found a glass sword in a Falmer chest? The [b][Summary][/b] lines name the chest and the list that brought it. Post them in a comment and it will be fixed.
+
+[size=5][color=#e6b65c][b]The Loot Series[/b][/color][/size]
+
+BannerLoot is part of a small series of loot mods. Each one stands alone; together, the world makes sense.
+
+[list]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/200034]Every Coin Counts[/url] — gold that makes sense: beasts carry no purse, gold follows rank.
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/199926]TombLoot[/url] — ancient tombs, ancient loot.
+[*][b]BannerLoot[/b] — every banner keeps its own.
+[*]More to come.
+[/list]
+
+[line]
+
+[size=4][color=#e6b65c][b]Requirements[/b][/color][/size]
+
+[list]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/30379]SKSE64[/url]
+[*][url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library for SKSE Plugins[/url]
+[/list]
+
+[size=4][color=#e6b65c][b]Game version[/b][/color][/size]
+
+[list]
+[*][b]Tested:[/b] Skyrim Anniversary Edition 1.6.1170 (Steam).
+[*][b]Skyrim SE 1.5.97 and the 2026 update (1.7.x):[/b] built for them through Address Library, not tested in game. If you play one of them, please say in the comments whether it works: the log file says whether BannerLoot loaded.
+[*]No VR.
+[/list]
+
+[size=4][color=#e6b65c][b]License and source[/b][/color][/size]
+
+BannerLoot is free software under the GNU General Public License v3 or later. The source code is on [url=https://github.com/Narziel/BannerLoot]GitHub[/url] [À VÉRIFIER : dépôt créé] (one tag per version). It links CommonLibSSE-NG and several MIT/BSD libraries; their notices are in [font=Courier New]THIRD_PARTY_LICENSES.txt[/font].
+
+[center][i][color=#9fb8bd]Under every banner, its own steel.[/color][/i][/center]
+
+
+---------------------------------------------------------------------
+FORMULAIRE NEXUS — ÉTAPE 1 « Mod details »
+---------------------------------------------------------------------
+Mod name ............ BannerLoot
+Version ............. 1.0.0
+Author .............. Narziels
+Category ............ Immersion   (deuxième choix : Gameplay)
+Language ............ English
+Brief overview ...... (section RÉSUMÉ ci-dessus)
+Detailed description  (section DESCRIPTION ci-dessus)
+Adult content ....... Non
+Tags (choisir parmi la liste de Nexus) : Loot, Immersion, Lore-Friendly, Dungeons, SKSE, No ESP / ESP-less, Compatibility
+
+
+---------------------------------------------------------------------
+FORMULAIRE NEXUS — ÉTAPE 2 « Media »
+---------------------------------------------------------------------
+Header image ........ art/banner.png
+Primary image ....... art/key.png
+Image 2 ............. art/series.png (the series: published mods and the ones to come)
+Titre de l'image principale : BannerLoot — Every banner keeps its own.
+
+
+---------------------------------------------------------------------
+FORMULAIRE NEXUS — ÉTAPE 3 « Files »
+---------------------------------------------------------------------
+Fichier 1
+  File name ......... BannerLoot
+  Version ........... 1.0.0
+  Category .......... Main Files
+  Fichier ........... G:\Skyrim\_build\BannerLoot\BannerLoot-1.0.0.zip
+  Description ....... The mod: SKSE plugin and its commented config. Install with your mod manager. Requires SKSE64 and Address Library.
+  Remove old versions : non (première version)
+
+Fichier 2
+  File name ......... BannerLoot source
+  Version ........... 1.0.0
+  Category .......... Miscellaneous
+  Fichier ........... G:\Skyrim\_build\BannerLoot\BannerLoot-1.0.0-source.zip
+  Description ....... Source code (GPL-3.0-or-later), also on GitHub: https://github.com/Narziel/BannerLoot (tag v1.0.0). Not needed to play.
+
+
+---------------------------------------------------------------------
+FORMULAIRE NEXUS — ÉTAPE 4 « Requirements »
+---------------------------------------------------------------------
+Nexus requirements :
+  - SKSE64 ................................. https://www.nexusmods.com/skyrimspecialedition/mods/30379
+      Note : Required.
+  - Address Library for SKSE Plugins ....... https://www.nexusmods.com/skyrimspecialedition/mods/32444
+      Note : Required.
+Off-site requirements : aucun.
+DLC requirements : aucun (les formes de Dawnguard sont utilisées si présentes ; dans l'édition Anniversaire elles le sont toujours).
+Mods requiring this file : aucun.
+
+Mods recommandés : TombLoot (199926), Every Coin Counts (200034), Madmen, Forsworn Fashion. Every Loot Counts quand il sera publié.
+
+
+---------------------------------------------------------------------
+FORMULAIRE NEXUS — ÉTAPE 5 « Permissions »
+---------------------------------------------------------------------
+Mêmes réponses que TombLoot (GPL-3.0-or-later : tout autorisé avec crédit, partage du code).
+
+Texte libre des permissions (« Additional notes ») :
+
+BannerLoot is released under the GNU General Public License v3 or later. You may use, modify, translate and redistribute it, including in your own mods and collections, as long as you keep the license and share your source code under the same terms. The source is on GitHub: https://github.com/Narziel/BannerLoot. A credit and a link back are always appreciated.
+
+
+---------------------------------------------------------------------
+ONGLET « Logs » (changelog, une ligne par point)
+---------------------------------------------------------------------
+
+1.0.0
+- Initial release.
+- Falmer, Forsworn, orc, Legion and Stormcloak chests give their faction's gear; vampire lairs as an option.
+- Necromancers and hagravens keep staves, robes and spell tomes instead of a warrior's gear.
+- Open World Loot and Morrowloot Ultimate keep the chests they chose.
+- Falmer and Forsworn chests keep one item in three of their victims' loot.
+- A material never comes before its level (same levels as Every Loot Counts).
+- Enchanted faction gear in the bosses' chests, Madmen and Forsworn Fashion included.
+- Bandit chests, NPC gear, merchants and the Emperor's chest never touched.
